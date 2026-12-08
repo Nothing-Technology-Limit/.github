@@ -45,8 +45,9 @@ Read it before your first change. When a rule here and a rule there disagree, th
    what it found and fix what applies. A review from another person is welcome. A repository can
    require one for some paths (its `CODEOWNERS`) or branches; its own guide says which.
 4. A person decides to merge, unless the repository's own guide lets an agent merge (see "Using
-   an AI agent"). A change that a user cannot get back, and a change that weakens the
-   repository's checks, always needs a person to look at it first.
+   an AI agent"). A change that a user cannot get back always needs a person to look at it
+   first. So does a change that weakens the repository's checks, except a file that the guide
+   leaves off its shorter list (see "Using an AI agent").
 5. Merge by squash. The branch is deleted after the merge.
 
 ## Using an AI agent
@@ -72,6 +73,13 @@ account can do. These rules are for the person who runs the agent.
   undone) and a change that weakens the repository's checks. For that class a person looks at
   the change first, and the pull request records who looked and when. A person can stop any
   agent merge, in the way the guide names.
+- For a change to the repository's checks, the guide can name a shorter list of files that need
+  a person's look: at least the rules that tell an agent what it may do (`AGENTS.md`,
+  `CLAUDE.md`, the agent's skills and settings) and the files that judge every pull request. A
+  change to another check file then needs no look. Its pull request records the decision that
+  allows that: the person who decided it and the date. A machine, not the agent, decides from the
+  paths which list a change is on. A change that a user cannot get back always needs a person's
+  look.
 - In both cases the agent waits until every required check is in, then runs
   `gh pr merge <number> --squash --match-head-commit <sha>`: GitHub merges only if the head is
   still that commit at the moment of the merge. An agent never uses `--auto`, never merges
